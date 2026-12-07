@@ -52,7 +52,7 @@
 
 **Por qué importa:** [Valor para usuario y negocio; riesgos de calidad.]
 
-**Figura 1:** [Captura del flujo principal] — `Desktop_FlujoPrincipal.png`
+**Figura 1:** [Captura del flujo principal] — `escritorio_FlujoPrincipal.png`
 
 ---
 
@@ -86,7 +86,7 @@
 
 - Verificar requisitos funcionales y no funcionales contra criterios de aceptación.
 - Diseñar y ejecutar **10–12 Test Cases** (positivos y negativos).
-- Validar responsividad: **Desktop 1920×1080**, **Tablet 768×1024**, **Móvil 390×844**.
+- Validar responsividad: **Escritorio 1920×1080**, **Tableta 768×1024**, **Celular 390×844**.
 - Medir rendimiento con **Lighthouse** (objetivo orientativo **< 2–3 s**).
 - Validar accesibilidad básica: contraste **4.5:1**, `alt`, labels, teclado, touch **≥ 44 px**.
 - Registrar, triar, re-testear y cerrar defectos en **Jira**; sincronizar en **Zephyr**.
@@ -108,7 +108,7 @@
 | Categoría | Detalle |
 |---|---|
 | Navegadores | Chrome; Firefox; Safari si hay macOS |
-| Dispositivos | Desktop 1920×1080; Tablet 768×1024; Móvil 390×844 (real o emulado) |
+| Dispositivos | Escritorio 1920×1080; Tableta 768×1024; Celular 390×844 (real o emulado) |
 | Herramientas | DevTools; Lighthouse; Jira; Zephyr; Google Sheets/Docs; Drive; GitHub |
 | Ambiente | [URL staging/testing] |
 
@@ -166,7 +166,7 @@
 | TC-08 | US-02 | Funcional | CV > 5 MB | − | `CV_Grande.pdf` | Seleccionar → enviar | Rechazo; error de tamaño | Alta |
 | TC-09 | US-03 | Funcional | Servicios visibles | + | — | Abrir → revisar tarjetas | Tarjetas con contenido; `alt` | Media |
 | TC-10 | US-04 | Funcional | Carrusel con flechas | + | — | Abrir → siguiente → anterior → límites | Slides cambian correctamente | Media |
-| TC-11 | US-04 | No funcional | Swipe en móvil | + | Móvil 390×844 | Swipe → verificar slide y overflow | Swipe funciona; sin desborde | Media |
+| TC-11 | US-04 | No funcional | Swipe en móvil | + | Celular 390×844 | Swipe → verificar slide y overflow | Swipe funciona; sin desborde | Media |
 | TC-12 | US-05 | Funcional | Contacto válido | + | Nombre; email; mensaje | Completar → enviar → verificar | Envío OK; confirmación | Alta |
 | TC-13 *(extra)* | US-05 | Funcional | Contacto validaciones | − | Vacíos; email inválido | Enviar incompleto | Errores claros; no pierde datos | Media |
 | TC-14 *(extra)* | US-03/4/5 | No funcional | Responsividad + a11y | N/A | 3 breakpoints | Checklist por breakpoint | Layout; menú; grids; contraste | Media |
@@ -181,22 +181,22 @@
 
 | ID TC | Requisito | Resultado | Obtenido | Evidencia | Bug |
 |---|---|---|---|---|---|
-| TC-01 | Registro válido | [Pass/Fail] | [Observación real] | `Desktop_Registro.png` | [BUG-XX / —] |
-| TC-02 | Email duplicado | [Pass/Fail] | [Observación real] | `Desktop_Registro_EmailDuplicado.png` | [ ] |
-| TC-03 | Campos vacíos | [Pass/Fail] | [Observación real] | `Desktop_Registro_CamposVacios.png` | [ ] |
-| TC-04 | Caracteres `@#$%` | [Pass/Fail] | [Observación real] | `Desktop_Registro_Caracteres.png` | [ ] |
-| TC-05 | CV PDF < 5 MB | [Pass/Fail] | [Observación real] | `Desktop_CargaCV_3MB.png` (solo si pesa ~3 MB) | [ ] |
-| TC-06 | CV DOCX < 5 MB | [Pass/Fail] | [Observación real] | `Desktop_CargaCV_DOCX.png` | [ ] |
-| TC-07 | Formato inválido | [Pass/Fail] | [Observación real] | `Desktop_CargaCV_Invalido.png` | [ ] |
-| TC-08 | CV > 5 MB | [Pass/Fail] | [Observación real] | `Desktop_CargaCV_Grande.png` | [ ] |
-| TC-09 | Servicios | [Pass/Fail] | [Observación real] | `Desktop_Servicios.png` | [ ] |
-| TC-10 | Carrusel flechas | [Pass/Fail] | [Observación real] | `Desktop_Clientes.png` | [ ] |
-| TC-11 | Swipe móvil | [Pass/Fail] | [Observación real] | `Mobile_Clientes_Swipe.png` | [ ] |
-| TC-12 | Contacto | [Pass/Fail] | [Observación real] | `Desktop_Contacto.png` | [ ] |
+| TC-01 | Registro válido | [Pass/Fail] | [Observación real] | `escritorio_Registro.png` | [BUG-XX / —] |
+| TC-02 | Email duplicado | [Pass/Fail] | [Observación real] | `escritorio_Registro_EmailDuplicado.png` | [ ] |
+| TC-03 | Campos vacíos | [Pass/Fail] | [Observación real] | `escritorio_Registro_CamposVacios.png` | [ ] |
+| TC-04 | Caracteres `@#$%` | [Pass/Fail] | [Observación real] | `escritorio_Registro_Caracteres.png` | [ ] |
+| TC-05 | CV PDF < 5 MB | [Pass/Fail] | [Observación real] | `escritorio_CargaCV_3MB.png` (solo si pesa ~3 MB) | [ ] |
+| TC-06 | CV DOCX < 5 MB | [Pass/Fail] | [Observación real] | `escritorio_CargaCV_DOCX.png` | [ ] |
+| TC-07 | Formato inválido | [Pass/Fail] | [Observación real] | `escritorio_CargaCV_Invalido.png` | [ ] |
+| TC-08 | CV > 5 MB | [Pass/Fail] | [Observación real] | `escritorio_CargaCV_Grande.png` | [ ] |
+| TC-09 | Servicios | [Pass/Fail] | [Observación real] | `escritorio_Servicios.png` | [ ] |
+| TC-10 | Carrusel flechas | [Pass/Fail] | [Observación real] | `escritorio_Clientes.png` | [ ] |
+| TC-11 | Swipe móvil | [Pass/Fail] | [Observación real] | `movil_Clientes_Swipe.png` | [ ] |
+| TC-12 | Contacto | [Pass/Fail] | [Observación real] | `escritorio_Contacto.png` | [ ] |
 
 ### 5.2 Matriz comparativa de responsividad
 
-| Sección / elemento | Desktop 1920×1080 | Tablet 768×1024 | Móvil 390×844 |
+| Sección / elemento | Escritorio 1920×1080 | Tableta 768×1024 | Celular 390×844 |
 |---|---|---|---|
 | Header / navegación | [Pass/Fail] | [Pass/Fail] | [Pass/Fail] |
 | Menú hamburguesa | [N/A o Pass/Fail] | [Pass/Fail] | [Pass/Fail] |
@@ -210,7 +210,7 @@
 | `alt` + contraste 4.5:1 | [Pass/Fail] | [Pass/Fail] | [Pass/Fail] |
 | Footer / CTAs | [Pass/Fail] | [Pass/Fail] | [Pass/Fail] |
 
-**Capturas:** `Desktop_*`, `Tablet_*`, `Mobile_*`, `Fail_*`, `Lighthouse_*`.
+**Capturas:** `escritorio_*`, `tableta_*`, `movil_*`, `Fail_*`, `Lighthouse_*`.
 
 ---
 
