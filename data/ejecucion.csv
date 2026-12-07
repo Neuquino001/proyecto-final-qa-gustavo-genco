@@ -1,0 +1,13 @@
+ID TC,Título,US,Feature/Sección,Ambiente / URL,Navegador,Dispositivo,Resolución,Fecha,Tester,Estado,Resultado obtenido,Evidencia,Bug ID,Notas
+TC-01,Registro con datos válidos,US-01,Regístrate / Registro,,,,1920x1080,,,,,,,
+TC-02,Registro con email duplicado,US-01,Regístrate / Registro,,,,1920x1080,,,,,,,
+TC-03,Registro con campos obligatorios vacíos,US-01,Regístrate / Registro,,,,1920x1080,,,,,,,
+TC-04,Caracteres especiales @#$% en registro,US-01,Regístrate / Registro,,,,1920x1080,,,,,,,
+TC-05,Carga de CV PDF válido < 5 MB,US-02,Registro / CV,,,,1920x1080,,,,,,,
+TC-06,Carga de CV DOCX válido < 5 MB,US-02,Registro / CV,,,,1920x1080,,,,,,,
+TC-07,Rechazo de formato inválido .exe/.jpg,US-02,Registro / CV,,,,1920x1080,,,,,,,
+TC-08,Rechazo de CV mayor a 5 MB,US-02,Registro / CV,,,,1920x1080,,,,,,,
+TC-09,Servicios: tarjetas y contenido visibles,US-03,Servicios,,,,1920x1080,,,,,,,
+TC-10,Carrusel Nuestros Clientes con flechas,US-04,Nuestros Clientes,,,,1920x1080,,,,,,,
+TC-11,Carrusel Nuestros Clientes con swipe en móvil,US-04,Nuestros Clientes,,,,390x844,,,,,,,
+TC-12,Contacto: envío válido,US-05,Contacto,,,,1920x1080,,,,,,,
