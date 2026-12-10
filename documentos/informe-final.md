@@ -1,20 +1,20 @@
-# Informe Final QA
+# Informe Ejecutivo de Proyecto Final de Testing QA
 
-> Plantilla basada en el modelo de entregable. Completar cada `[...]` con datos reales. Exportar a PDF al finalizar.
+**Plataforma bajo prueba:** Talento Lab (web y móvil)  
+**URL:** https://talentolab-test.netlify.app
 
-## Carátula
+---
 
-- **Título del proyecto:** [Nombre del proyecto / Proyecto Final QA]
-- **Subtítulo:** Informe ejecutivo de pruebas — Sprint de 5 días
-- **Nombre del alumno:** [Nombre y apellido]
-- **URL de la plataforma bajo prueba:** [https://...]
-- **Ambiente evaluado:** [Staging / Testing / Producción demo]
+## Portada
+
+- **Título del proyecto:** Proyecto Final de Testing QA — Talento Lab
+- **Plataforma bajo prueba:** Talento Lab
+- **URL de la plataforma:** https://talentolab-test.netlify.app
+- **Alumno/a:** Gustavo Genco
 - **Fecha de entrega:** [DD/MM/AAAA]
-- **Versión del informe:** 1.0
-- **Proyecto Jira:** [URL]
-- **Test Cycle Zephyr:** [URL / nombre]
-- **Repositorio GitHub:** [URL]
-- **Google Sheets (matrices de trabajo y ejecuciones):** [ENLACE PÚBLICO]
+- **Enlace público a Google Sheets:** [Pegar link]
+- **Enlace a Jira / Zephyr:** [Pegar links]
+- **Repositorio GitHub:** https://github.com/Neuquino001/proyecto-final-qa-gustavo-genco
 
 ## Índice
 
@@ -33,245 +33,228 @@
 
 ## 1. Storytelling
 
-**Usuario tipo:** [Ej. persona buscando empleo]
+María es una profesional que busca trabajo y llega a Talento Lab desde una búsqueda en Google. Lo primero que ve es la propuesta de valor de la plataforma: oportunidades de empleo en un solo lugar. Recorre la portada, donde reconoce las secciones principales (**Servicios**, **Nuestros Clientes**, **Contacto** y **Regístrate**), y decide dar el paso clave: crear su cuenta en **Regístrate** completando sus datos personales.
 
-**Situación inicial:** [Por qué el usuario necesita el flujo y qué busca.]
+Con el formulario completo, María adjunta su CV en formato PDF (menos de 5 MB) desde el selector de archivo y, antes de confirmar, revisa que el documento esté correctamente cargado. Al pulsar **Registrarse**, espera llegar a su perfil y recibir una confirmación clara de que su postulación quedó lista.
 
-**Recorrido real (completar solo con lo verificado):**
+Este es el flujo principal que voy a validar: **entrada → registro → carga de CV → confirmación**, verificando tanto el camino feliz como los errores esperables (email duplicado, CV con formato o tamaño inválido, campos vacíos).
 
-1. Accede a [URL].
-2. Consulta [secciones verificadas].
-3. Inicia el flujo principal: [ej. registro + carga de CV].
-4. Completa datos válidos: [datos no sensibles].
-5. Adjunta [CV PDF/DOCX < 5 MB].
-6. Confirma el envío.
-7. Verifica confirmación/persistencia.
-8. Registra errores o diferencias con los criterios de aceptación.
-
-**Qué se va a testear:** [Funciones y requisitos del recorrido.]
-
-**Por qué importa:** [Valor para usuario y negocio; riesgos de calidad.]
-
-**Figura 1:** [Captura del flujo principal] — `escritorio_FlujoPrincipal.png`
+> **Captura pendiente:** `Desktop_FlujoPrincipal.png` — formulario de registro completo con los datos cargados y el archivo PDF del CV seleccionado, antes de pulsar Registrarse.
+>
+> `<!-- INSERTAR CAPTURA AQUÍ -->`
 
 ---
 
 ## 2. Requerimientos Ágiles
 
-| Épica | Feature | ID | User Story | CA funcionales | CA no funcionales | Manejo de errores | Prioridad | Jira / Zephyr |
-|---|---|---|---|---|---|---|---|---|
-| Registro y Perfil | Registro de usuario | US-01 | Como visitante, quiero registrarme con datos válidos para crear mi perfil. | [Campos obligatorios; email válido; confirmación; perfil creado.] | [< 2–3 s; accesibilidad; responsividad; labels; contraste 4.5:1.] | [Vacío; email inválido; email duplicado; `@#$%`; mensajes claros.] | Alta | [JIRA-XX / ZEP-XX] |
-| Registro y Perfil | Carga de CV | US-02 | Como usuario registrado, quiero cargar mi CV para postularme. | [PDF/DOCX < 5 MB si corresponde; confirmación; reemplazo.] | [Touch ≥ 44 px; respuesta < 3 s; accesibilidad.] | [`.exe`/`.jpg`; > 5 MB; vacío; mensaje específico; no perder formulario.] | Alta | [JIRA-XX / ZEP-XX] |
-| Contenido | Servicios | US-03 | Como visitante, quiero ver tarjetas de servicios para conocer la oferta. | [Tarjetas visibles; título; descripción; imagen; acción.] | [Grid: 2 col tablet / 1 col móvil; `alt`; contraste; < 3 s.] | [Contenido faltante; imagen rota; estado vacío.] | Media | [JIRA-XX] |
-| Contenido | Nuestros Clientes | US-04 | Como visitante, quiero navegar el carrusel de clientes. | [Flechas siguiente/anterior; swipe móvil; teclado.] | [Touch targets; accesibilidad; sin desbordes.] | [Primer/último slide; swipe corto; imagen rota.] | Media | [JIRA-XX] |
-| Contacto | Contacto | US-05 | Como visitante, quiero enviar un mensaje de contacto. | [Campos obligatorios; email válido; envío; confirmación.] | [Responsividad; accesibilidad; < 3 s.] | [Vacío; email inválido; formato; no perder contenido.] | Alta | [JIRA-XX] |
-| Búsqueda y Postulación *(si aplica)* | Búsqueda | US-06 | Como usuario, quiero buscar ofertas por palabra clave. | [Resultados; filtros; sin resultados; limpiar.] | [Responsividad; < 3 s.] | [Vacía; `@#$%`; sin resultados con mensaje.] | [Confirmar] | [JIRA-XX] |
-| Búsqueda y Postulación *(si aplica)* | Postulación | US-07 | Como usuario, quiero postularme a una oferta con mi CV. | [Confirmación; CV vinculado; postulación registrada.] | [Accesibilidad; respuesta.] | [Sin CV; CV inválido; duplicado si aplica.] | [Confirmar] | [JIRA-XX] |
+| Épica | Feature | User Story | Aceptación Funcional | Aceptación No Funcional | Error Handling |
+|---|---|---|---|---|---|
+| Registro y Perfil | Registro de usuario | **US-01** — Como visitante, quiero registrarme con datos válidos para crear mi perfil. | Campos obligatorios completos; email con formato válido; registro exitoso; confirmación visible. | Carga < 2–3 s; labels accesibles; contraste ≥ 4.5:1; responsive. | Campos vacíos; email inválido; **email duplicado**; caracteres especiales `@#$%`; mensaje claro por campo. |
+| Registro y Perfil | Carga de CV | **US-02** — Como usuario registrado, quiero cargar mi CV para postularme. | Acepta PDF (y DOCX si corresponde) < 5 MB; archivo listado y reemplazable; confirmación de carga. | Touch targets ≥ 44 px; respuesta < 3 s; accesible por teclado. | Rechazo de `.exe`/`.jpg`; rechazo > 5 MB; archivo vacío; mensaje específico; no se pierde el formulario. |
+| Contenido | Servicios | **US-03** — Como visitante, quiero ver las tarjetas de servicios para conocer la oferta. | Tarjetas visibles con título, descripción e imagen; acciones si aplican. | Grid 2 columnas en tablet / 1 en móvil; imágenes con `alt`; < 3 s. | Contenido faltante; imagen rota; estado vacío con mensaje. |
+| Contenido | Nuestros Clientes | **US-04** — Como visitante, quiero navegar el carrusel de clientes. | Flechas siguiente/anterior; contenido por slide; swipe en móvil. | Swipe táctil; touch targets; `alt`; sin desbordes horizontales. | Primer/último slide; swipe corto; imágenes rotas; estado vacío. |
+| Contacto | Contacto | **US-05** — Como visitante, quiero enviar un mensaje de contacto. | Campos obligatorios; email válido; envío exitoso; confirmación. | < 3 s; responsive; labels y contraste; teclado móvil. | Campos vacíos; email inválido; `@#$%` donde corresponda; mensaje claro; no perder lo escrito. |
+| Búsqueda y Postulación | Búsqueda | **US-06** — Como usuario, quiero buscar ofertas por palabra clave. | Resultados filtrados; estado sin resultados; limpiar búsqueda. | < 3 s; responsive; labels. | Búsqueda vacía; caracteres especiales; sin resultados con mensaje. |
+| Búsqueda y Postulación | Postulación | **US-07** — Como usuario, quiero postularme a una oferta con mi CV. | Confirmación de postulación; CV vinculado; sin duplicados si aplica. | Accesible; respuesta < 3 s. | Sin CV → solicitarlo; CV inválido; error claro. |
 
-**Backlog inicial (Figura 2):** captura de Jira con al menos 4 User Stories.
+> **Nota:** El alcance de Búsqueda y Postulación (US-06/US-07) se confirma contra la web real. Jira ID por historia: `[JIRA-XX]`.
 
 ---
 
 ## 3. Plan de Pruebas
 
-### 3.1 Alcance
+### 3.1 Alcance y Objetivos
 
-**Secciones a probar:** [Servicios; Nuestros Clientes; Contacto; Regístrate; Registro; Carga de CV; Búsqueda y Postulación si aplica.]
+**Secciones a probar:** Servicios, Nuestros Clientes, Contacto, Regístrate (Registro), Carga de CV y Búsqueda/Postulación si existe.
 
-**Incluido:** flujos positivos y negativos; validaciones de campos, formatos, tamaño, duplicados, confirmaciones; interacciones (carrusel, menú, grids, formularios); responsividad; rendimiento; accesibilidad básica; exploratorias.
+**Objetivos:**
+- Verificar los requisitos funcionales y no funcionales contra los criterios de aceptación.
+- Diseñar y ejecutar **12 Test Cases** (positivos y negativos).
+- Validar responsividad en Escritorio, Tableta y Celular.
+- Medir rendimiento con Lighthouse (objetivo orientativo < 2–3 s).
+- Validar accesibilidad básica (contraste ≥ 4.5:1, `alt`, labels, teclado, touch ≥ 44 px).
+- Registrar, triar y re-testear defectos en Jira; sincronizar la ejecución en Zephyr.
+- Calcular métricas (meta de cobertura ≥ 90%).
 
-**Excluido:** [Pagos; APIs internas; administración; integraciones externas; datos reales; pruebas de carga; pen testing; Safari real si no hay macOS.]
+**Fuera de alcance:** pagos, APIs internas, panel de administración, integraciones externas, datos reales, pruebas de carga, pen testing.
 
-### 3.2 Objetivos
-
-- Verificar requisitos funcionales y no funcionales contra criterios de aceptación.
-- Diseñar y ejecutar **10–12 Test Cases** (positivos y negativos).
-- Validar responsividad: **Escritorio 1920×1080**, **Tableta 768×1024**, **Celular 390×844**.
-- Medir rendimiento con **Lighthouse** (objetivo orientativo **< 2–3 s**).
-- Validar accesibilidad básica: contraste **4.5:1**, `alt`, labels, teclado, touch **≥ 44 px**.
-- Registrar, triar, re-testear y cerrar defectos en **Jira**; sincronizar en **Zephyr**.
-- Calcular métricas; meta **cobertura ≥ 90%**.
-
-### 3.3 Estrategia
+### 3.2 Estrategia
 
 | Tipo | Qué se hace | Evidencia |
 |---|---|---|
-| Funcional | Casos positivos/negativos por requisito | Pass/Fail; screenshots; logs; bugs |
-| Exploratoria | Charters; `@#$%`; límites; refresco; doble envío | Notas; capturas; bugs |
-| Responsividad | 3 breakpoints; menú; grids; swipe; teclado móvil; overflow | Matriz D/T/M; capturas |
-| Performance | Lighthouse en páginas clave; tiempos reales | Reportes Lighthouse |
-| Accesibilidad | Contraste; `alt`; labels; teclado; focus; touch targets | Lighthouse; DevTools |
-| Regresión / Re-test | Verificar fixes y áreas relacionadas | Evidencia; estado Jira |
+| Funcional (manual) | Casos positivos y negativos por requisito | Pass/Fail; capturas; bugs |
+| Exploratoria | Charters por sección; caracteres `@#$%`; límites de archivo; doble envío; navegación atrás | Notas; capturas; hallazgos |
+| No funcional | Lighthouse: tiempo de carga < 2–3 s; accesibilidad (contraste ≥ 4.5:1, `alt`, touch ≥ 44 px); compatibilidad Chrome/Firefox/Safari | Reportes Lighthouse; DevTools |
+| Responsividad | Todas las secciones en **Escritorio 1920×1080**, **Tableta 768×1024**, **Celular 390×844**; menú hamburguesa; grids; swipe; teclado móvil | Matriz comparativa; capturas por breakpoint |
 
-### 3.4 Recursos y roles
+### 3.3 Recursos y Roles
 
-| Categoría | Detalle |
+| Rol | Responsabilidad |
+|---|---|
+| QA Tester | Diseño y ejecución de casos; evidencias; bugs; métricas |
+| Product Owner | Requisitos; historias; criterios; priorización |
+| Scrum Master | Sprint; tablero; reportes; ceremonias |
+| Dev (si aplica) | Corrección de bugs; code review |
+
+| Recurso | Detalle |
 |---|---|
 | Navegadores | Chrome; Firefox; Safari si hay macOS |
 | Dispositivos | Escritorio 1920×1080; Tableta 768×1024; Celular 390×844 (real o emulado) |
-| Herramientas | DevTools; Lighthouse; Jira; Zephyr; Google Sheets/Docs; Drive; GitHub |
-| Ambiente | [URL staging/testing] |
+| Herramientas | Jira; Zephyr; Google Sheets/Docs; Lighthouse; DevTools; GitHub |
+| Datos de prueba | 5 usuarios `qa.userN+<fecha>@example.test`; CV PDF/DOCX válido, CV > 5 MB, `.exe`/`.jpg` |
 
-**Datos de prueba:**
+### 3.4 Cronograma (5 días)
 
-| # | Tipo | Email / usuario | Resultado a verificar |
-|---|---|---|---|
-| 1 | Válido nuevo | `qa.user1+<fecha>@example.test` | Registro correcto |
-| 2 | Válido nuevo | `qa.user2+<fecha>@example.test` | Registro correcto |
-| 3 | Válido nuevo | `qa.user3+<fecha>@example.test` | Registro correcto |
-| 4 | Duplicado | Repetir email del usuario 1 | Rechazo por duplicado |
-| 5 | Duplicado variante | Email repetido o variante de mayúsculas | Comportamiento documentado |
-
-| CV | Condición | Esperado |
+| Día | Fase | Entregables |
 |---|---|---|
-| `CV_Valido.pdf` | < 5 MB | Aceptado |
-| `CV_Valido.docx` | < 5 MB, si permitido | Aceptado |
-| `CV_Invalido.exe` / `.jpg` | Formato inválido | Rechazado con mensaje |
-| `CV_Grande.pdf` | > 5 MB | Rechazado con mensaje |
-
-**Roles:** QA Tester (ejecución, evidencia, bugs, métricas); Product Owner (requisitos y aceptación); Scrum Master (sprint, tablero, reportes); Dev si hay equipo (fixes). *Modalidad individual: el alumno cubre los roles operativos.*
-
-### 3.5 Cronograma (5 días)
-
-| Día | Fase | Entregables | Herramientas |
-|---|---|---|---|
-| 1 | Configuración y relevamiento ágil | Storytelling; US; Plan; Jira + Sprint; datos de prueba; backlog inicial | Docs/Sheets; Jira |
-| 2 | Diseño de pruebas | 10–12 TC; Zephyr; matriz de cobertura | Sheets; Zephyr |
-| 3 | Ejecución funcional | Registro; CV; Servicios; Clientes; Contacto; evidencias; bugs | Navegadores; Zephyr; Jira |
-| 4 | No funcionales y exploratorias | Responsividad; Lighthouse; a11y; exploratorias | DevTools; Lighthouse; móvil |
-| 5 | Defectos y cierre | Triage; re-test; métricas; Complete Sprint; informes; documento | Jira; Zephyr; Docs |
-
-### 3.6 Entrada / salida / riesgos
-
-- **Entrada:** requisitos confirmados; URL; accesos; ambiente; datos; casos vinculados.
-- **Salida:** casos ejecutados o justificados; bugs críticos/mayores resueltos o condición documentada; métricas reales; evidencias; informe; Sheets; Sprint cerrado.
-- **Riesgos:** ambiente inestable; accesos; tiempo; dispositivos; datos sucios; cambios del sitio.
-- **Mitigación:** smoke previo; emails únicos; evidencias incrementales; priorizar requisitos; comunicación temprana.
+| 1 | Preparación y planificación | Storytelling; US; Plan de Pruebas; Jira + Sprint; datos de prueba |
+| 2 | Diseño | 12 Test Cases; carga en Zephyr; matriz de cobertura |
+| 3 | Ejecución funcional | Registro; CV; Servicios; Clientes; Contacto; evidencias; bugs |
+| 4 | No funcional y exploratoria | Responsividad 3 breakpoints; Lighthouse; accesibilidad; exploratorias |
+| 5 | Defectos y cierre | Triage; re-test; métricas; Sprint cerrado; informes; documento final |
 
 ---
 
 ## 4. Casos de Prueba
 
-> Mínimo **10**; recomendado 12. Versión completa en `Casos de Prueba (TC)` del Sheets y en Zephyr. **No completar resultados aquí sin ejecución.**
+| ID | User Story | Tipo | Pasos | Datos de Prueba | Resultado Esperado |
+|---|---|---|---|---|---|
+| TC-01 | US-01 | Funcional (+) | 1. Abrir Regístrate. 2. Completar campos obligatorios. 3. Enviar. 4. Verificar confirmación. | Email único `qa.user1+<fecha>@example.test`; password de test. | Registro exitoso; confirmación visible; sin errores. |
+| TC-02 | US-01 | Funcional (−) | 1. Registrar un email. 2. Reintentar el registro con el mismo email. 3. Enviar. | Email ya registrado. | Rechazo con mensaje de email duplicado; no se duplica el perfil. |
+| TC-03 | US-01 | Funcional (−) | 1. Abrir Regístrate. 2. Dejar vacíos los requeridos. 3. Enviar. | Campos requeridos vacíos. | Errores por campo; no envía. |
+| TC-04 | US-01 | Exploratorio (−) | 1. Ingresar `@#$%` en los campos. 2. Enviar. 3. Observar mensajes. | `@#$%`; email inválido. | La página no se rompe; validación correcta; mensajes claros. |
+| TC-05 | US-02 | Funcional (+) | 1. Abrir carga de CV. 2. Seleccionar PDF. 3. Enviar. 4. Verificar. | `CV_Valido.pdf` < 5 MB. | Aceptado; archivo visible; confirmación. |
+| TC-06 | US-02 | Funcional (+) | 1. Seleccionar DOCX. 2. Enviar. 3. Verificar. | `CV_Valido.docx` < 5 MB. | Aceptado si el formato está permitido; confirmación. |
+| TC-07 | US-02 | Funcional (−) | 1. Seleccionar archivo no permitido. 2. Intentar enviar. | `CV_Invalido.exe`; `CV_Invalido.jpg`. | Rechazo con mensaje de formato; no se procesa. |
+| TC-08 | US-02 | Funcional (−) | 1. Seleccionar archivo pesado. 2. Intentar enviar. | `CV_Grande.pdf` > 5 MB. | Rechazo con mensaje de tamaño; no se procesa. |
+| TC-09 | US-03 | Funcional (+) | 1. Abrir Servicios. 2. Revisar tarjetas. 3. Verificar contenido. | — | Tarjetas con título, descripción e imagen; `alt` presente. |
+| TC-10 | US-04 | Funcional (+) | 1. Abrir Nuestros Clientes. 2. Clic siguiente. 3. Clic anterior. 4. Verificar límites. | — | Slides avanzan y retroceden; contenido correcto en los extremos. |
+| TC-11 | US-04 | No funcional (+) | 1. Abrir en celular. 2. Swipe. 3. Verificar slide. 4. Revisar overflow. | Celular 390×844. | Swipe funciona; sin desborde; touch targets correctos. |
+| TC-12 | US-05 | Funcional (+) | 1. Completar Contacto. 2. Enviar. 3. Verificar confirmación. | Nombre; email válido; mensaje; `@#$%` donde sea válido. | Envío correcto; confirmación; datos correctos. |
 
-| ID | US | Tipo | Título | +/− | Datos | Pasos | Resultado esperado | Prioridad |
-|---|---|---|---|---|---|---|---|---|
-| TC-01 | US-01 | Funcional | Registro válido | + | Email único; campos válidos | Abrir Regístrate → completar → enviar → verificar | Registro exitoso; confirmación | Alta |
-| TC-02 | US-01 | Funcional | Email duplicado | − | Email ya registrado | Registrar → reintentar mismo email → enviar | Rechazo; mensaje; sin duplicar | Alta |
-| TC-03 | US-01 | Funcional | Campos obligatorios vacíos | − | Campos requeridos vacíos | Abrir → no completar → enviar | Errores por campo; no envía | Media |
-| TC-04 | US-01 | Exploratorio | Caracteres especiales `@#$%` | − | `@#$%` en campos | Ingresar → enviar → observar | No rompe; validación correcta | Media |
-| TC-05 | US-02 | Funcional | CV PDF válido < 5 MB | + | `CV_Valido.pdf` | Cargar → enviar → verificar | Aceptado; visible; confirmación | Alta |
-| TC-06 | US-02 | Funcional | CV DOCX válido < 5 MB | + | `CV_Valido.docx` | Cargar → enviar → verificar | Aceptado si permitido | Media |
-| TC-07 | US-02 | Funcional | Formato inválido `.exe`/`.jpg` | − | `CV_Invalido.exe`, `.jpg` | Seleccionar → enviar | Rechazo; error de formato | Alta |
-| TC-08 | US-02 | Funcional | CV > 5 MB | − | `CV_Grande.pdf` | Seleccionar → enviar | Rechazo; error de tamaño | Alta |
-| TC-09 | US-03 | Funcional | Servicios visibles | + | — | Abrir → revisar tarjetas | Tarjetas con contenido; `alt` | Media |
-| TC-10 | US-04 | Funcional | Carrusel con flechas | + | — | Abrir → siguiente → anterior → límites | Slides cambian correctamente | Media |
-| TC-11 | US-04 | No funcional | Swipe en móvil | + | Celular 390×844 | Swipe → verificar slide y overflow | Swipe funciona; sin desborde | Media |
-| TC-12 | US-05 | Funcional | Contacto válido | + | Nombre; email; mensaje | Completar → enviar → verificar | Envío OK; confirmación | Alta |
-| TC-13 *(extra)* | US-05 | Funcional | Contacto validaciones | − | Vacíos; email inválido | Enviar incompleto | Errores claros; no pierde datos | Media |
-| TC-14 *(extra)* | US-03/4/5 | No funcional | Responsividad + a11y | N/A | 3 breakpoints | Checklist por breakpoint | Layout; menú; grids; contraste | Media |
+> Casos extra opcionales: TC-13 (Contacto con validaciones negativas) y TC-14 (Responsividad + accesibilidad por breakpoint).
 
 ---
 
 ## 5. Ejecución de Pruebas
 
-### 5.1 Resultados — pruebas manuales
+### 5.1 Ejecución Manual
 
-**Estados:** `Pass` / `Fail` / `Blocked` / `Not Run`. Solo resultados reales.
-
-| ID TC | Requisito | Resultado | Obtenido | Evidencia | Bug |
-|---|---|---|---|---|---|
-| TC-01 | Registro válido | [Pass/Fail] | [Observación real] | `escritorio_Registro.png` | [BUG-XX / —] |
-| TC-02 | Email duplicado | [Pass/Fail] | [Observación real] | `escritorio_Registro_EmailDuplicado.png` | [ ] |
-| TC-03 | Campos vacíos | [Pass/Fail] | [Observación real] | `escritorio_Registro_CamposVacios.png` | [ ] |
-| TC-04 | Caracteres `@#$%` | [Pass/Fail] | [Observación real] | `escritorio_Registro_Caracteres.png` | [ ] |
-| TC-05 | CV PDF < 5 MB | [Pass/Fail] | [Observación real] | `escritorio_CargaCV_3MB.png` (solo si pesa ~3 MB) | [ ] |
-| TC-06 | CV DOCX < 5 MB | [Pass/Fail] | [Observación real] | `escritorio_CargaCV_DOCX.png` | [ ] |
-| TC-07 | Formato inválido | [Pass/Fail] | [Observación real] | `escritorio_CargaCV_Invalido.png` | [ ] |
-| TC-08 | CV > 5 MB | [Pass/Fail] | [Observación real] | `escritorio_CargaCV_Grande.png` | [ ] |
-| TC-09 | Servicios | [Pass/Fail] | [Observación real] | `escritorio_Servicios.png` | [ ] |
-| TC-10 | Carrusel flechas | [Pass/Fail] | [Observación real] | `escritorio_Clientes.png` | [ ] |
-| TC-11 | Swipe móvil | [Pass/Fail] | [Observación real] | `movil_Clientes_Swipe.png` | [ ] |
-| TC-12 | Contacto | [Pass/Fail] | [Observación real] | `escritorio_Contacto.png` | [ ] |
-
-### 5.2 Matriz comparativa de responsividad
-
-| Sección / elemento | Escritorio 1920×1080 | Tableta 768×1024 | Celular 390×844 |
+| ID | Caso de Prueba | Resultado (Pass/Fail) | Evidencia (nombre de captura) |
 |---|---|---|---|
-| Header / navegación | [Pass/Fail] | [Pass/Fail] | [Pass/Fail] |
-| Menú hamburguesa | [N/A o Pass/Fail] | [Pass/Fail] | [Pass/Fail] |
-| Sin scroll horizontal | [Pass/Fail] | [Pass/Fail] | [Pass/Fail] |
-| Servicios — grilla | [Pass/Fail] | [Pass/Fail **2 col**] | [Pass/Fail **1 col**] |
-| Nuestros Clientes — carrusel | [Flechas Pass/Fail] | [Flechas Pass/Fail] | [Swipe Pass/Fail] |
-| Contacto — formulario | [Pass/Fail] | [Pass/Fail] | [Teclado Pass/Fail] |
-| Regístrate — formulario | [Pass/Fail] | [Pass/Fail] | [Teclado Pass/Fail] |
-| Carga de CV | [Pass/Fail] | [Pass/Fail] | [Touch Pass/Fail] |
-| Touch targets ≥ 44 px | [N/A] | [Pass/Fail] | [Pass/Fail] |
-| `alt` + contraste 4.5:1 | [Pass/Fail] | [Pass/Fail] | [Pass/Fail] |
-| Footer / CTAs | [Pass/Fail] | [Pass/Fail] | [Pass/Fail] |
+| TC-01 | Registro válido | [PENDIENTE] | `escritorio_registro.png` |
+| TC-02 | Email duplicado | [PENDIENTE] | `escritorio_registro_email_duplicado.png` |
+| TC-03 | Campos vacíos | [PENDIENTE] | `escritorio_registro_campos_vacios.png` |
+| TC-04 | Caracteres `@#$%` | [PENDIENTE] | `escritorio_registro_caracteres.png` |
+| TC-05 | CV PDF < 5 MB | [PENDIENTE] | `escritorio_carga_cv_pdf.png` |
+| TC-06 | CV DOCX < 5 MB | [PENDIENTE] | `escritorio_carga_cv_docx.png` |
+| TC-07 | Formato inválido | [PENDIENTE] | `escritorio_carga_cv_invalido.png` |
+| TC-08 | CV > 5 MB | [PENDIENTE] | `escritorio_carga_cv_grande.png` |
+| TC-09 | Servicios | [PENDIENTE] | `escritorio_servicios.png` |
+| TC-10 | Carrusel flechas | [PENDIENTE] | `escritorio_clientes.png` |
+| TC-11 | Swipe celular | [PENDIENTE] | `movil_clientes_swipe.png` |
+| TC-12 | Contacto | [PENDIENTE] | `escritorio_contacto.png` |
 
-**Capturas:** `escritorio_*`, `tableta_*`, `movil_*`, `Fail_*`, `Lighthouse_*`.
+> Completar tras ejecutar contra la web real. No marcar Pass sin evidencia.
+
+### 5.2 Matriz de Responsividad
+
+| Sección | Escritorio 1920×1080 | Tableta 768×1024 | Celular 390×844 | Observaciones |
+|---|---|---|---|---|
+| Header / navegación | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | `escritorio_menu.png`, `tableta_menu.png`, `movil_menu.png` |
+| Menú hamburguesa | [N/A o PENDIENTE] | [PENDIENTE] | [PENDIENTE] | `movil_menu_hamburguesa.png` |
+| Servicios (grilla) | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | Esperado: 2 columnas en tableta, 1 en celular |
+| Nuestros Clientes (carrusel) | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | Flechas en escritorio/tableta; swipe en celular |
+| Contacto (formulario) | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | Teclado móvil no debe tapar inputs |
+| Regístrate (formulario) | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | |
+| Carga de CV | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | Touch targets ≥ 44 px en móvil |
+| Footer / CTAs | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | |
+
+> Capturas de respaldo pendientes: `escritorio_*`, `tableta_*`, `movil_*`.
 
 ---
 
 ## 6. Gestión de Defectos
 
-### 6.1 Flujo de reporte (Jira)
+### 6.1 Proceso de Reporte y Ciclo de Vida en Jira/Zephyr
 
-1. Detectar → 2. Reproducir → 3. Registrar Bug → 4. Completar campos + evidencia → 5. Vincular TC/User Story → 6. Triar severidad/prioridad → 7. `Open` → 8. `In Progress` → 9. `Code Review` → 10. `Testing` (re-test) → 11. Regresión puntual → 12. `Closed` o `Reopened` → 13. `Blocked`/`Deferred` con condición documentada.
+1. **Detección:** el caso de prueba o la exploración revela un comportamiento inesperado.
+2. **Reproducción:** se confirman los pasos mínimos; se descarta que sea un error de datos o de entorno.
+3. **Registro en Jira** como tipo **Bug**: resumen, pasos, esperado vs. obtenido, severidad, prioridad, ambiente, navegador, dispositivo y evidencia.
+4. **Vinculación:** Bug ↔ Test Case (Zephyr) ↔ User Story (Jira). El TC queda marcado como `Fail`.
+5. **Triage:** el equipo confirma severidad, prioridad y responsable.
+6. **Open → In Progress → Code Review → Testing:** el desarrollador corrige y QA re-ejecuta el mismo caso con los mismos datos.
+7. **Closed** si re-test pasa y no hay regresión; **Reopened** si vuelve a fallar.
+8. **Regresión puntual** de las áreas relacionadas antes de cerrar.
 
 ### 6.2 Tabla de Bug Reports
 
-| Bug ID | TC | Resumen | Esperado vs. Obtenido | Severidad | Prioridad | Estado | Evidencia | Re-test |
-|---|---|---|---|---|---|---|---|---|
-| BUG-01 | [TC-XX] | [Resumen] | **Esp.:** [...] **Obt.:** [...] | [Crítico/Mayor/Menor/Trivial] | [P0–P3] | [Open…] | `[archivo.png]` | [Pendiente/Pass/Fail] |
-| BUG-02 | [TC-XX] | [Resumen] | **Esp.:** [...] **Obt.:** [...] | [...] | [...] | [...] | `[archivo.png]` | [...] |
+| Bug ID | User Story | Resumen | Pasos para Reproducir | Resultado Esperado | Resultado Obtenido | Severidad | Prioridad | Estado Actual | TC Vinculado | Evidencia |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [BUG-01] | [US-XX] | [PENDIENTE: se completa tras la ejecución] | 1. ... 2. ... | ... | ... | [Crítico/Mayor/Menor/Trivial] | [P0–P3] | [Open] | [TC-XX] | `[archivo.png]` |
 
-### 6.3 Ciclo de vida de un bug
+> Sin ejecución no hay bugs verificados: esta tabla se llena con defectos reales observados.
 
-1. **Detección:** [TC-XX], [sección], [navegador], [resolución], [fecha].
-2. **Reproducción:** [n] intentos; reproducible [Siempre/A veces].
-3. **Registro:** [BUG-XX]; evidencia `[archivo.png]`.
-4. **Clasificación:** severidad [ ]; prioridad [ ].
-5. **Open →** 6. **In Progress** [fecha] → 7. **Code Review** [fecha] → 8. **Testing** [fecha] → 9. **Re-test** [Pass/Fail] → 10. **Closed / Reopened**.
+### 6.3 Ciclo de Vida de un Bug (ejemplo a completar con un bug real)
+
+Tomar el primer bug reportado y narrar:
+
+1. **Detección:** `[TC-XX]` en `[sección]`, `[navegador]`, `[resolución]`, `[fecha]`.
+2. **Reproducción:** `[n]` intentos; reproducible `[Siempre/A veces]`.
+3. **Registro:** `[BUG-XX]` con evidencia `[archivo.png]`.
+4. **Open → In Progress** (`[fecha]`, responsable `[...]`).
+5. **Code Review** (`[fecha]`, observaciones `[...]`).
+6. **Testing** (`[fecha]`): re-test con los mismos pasos.
+7. **Closed** (`[fecha]`, evidencia de re-test) o **Reopened** si falla.
 
 ---
 
 ## 7. Métricas y Cobertura
 
-| Métrica | Valor | Fórmula | Meta | Conclusión |
-|---|---:|---|---|---|
-| % ejecución TC | [ ] | Ejecutados / Planeados × 100 | 100% o justificar | [ ] |
-| Tasa de defectos | [ ] | Defectos / Ejecutados × 100 (definir) | Real | [ ] |
-| Distribución severidad | [ ] | % por Crítico/Mayor/Menor/Trivial | 0 críticos abiertos | [ ] |
-| Desviación de tiempo | [ ] | (Real − Planeado) / Planeado × 100 | Reportar causa | [ ] |
-| Cobertura funcional | [ ] | US con TC / US totales × 100 | ≥ 90% | [ ] |
-| Pass / Fail / Blocked / Not Run | [ ] | Conteo | Real | [ ] |
-| Bugs abiertos críticos/mayores | [ ] | Conteo | 0 o documentar | [ ] |
+| Métrica | Fórmula | Valor | Meta |
+|---|---|---|---|
+| % Ejecución de TC | Ejecutados / Planeados × 100 | [PENDIENTE] | 100% o justificar |
+| Tasa de defectos | Defectos / Ejecutados × 100 | [PENDIENTE] | Real; indicar definición |
+| Distribución por severidad | % Crítico / Mayor / Menor / Trivial | [PENDIENTE] | 0 críticos abiertos |
+| Desviación de tiempo | (Real − Planeado) / Planeado × 100 | [PENDIENTE] | Reportar causa |
+| Cobertura funcional | US con al menos un TC / US totales × 100 | [PENDIENTE] | ≥ 90% |
+| Pass / Fail / Blocked / Not Run | Conteo por estado | [PENDIENTE] | Real |
 
-**Conclusiones:** [Nivel de confianza; riesgos; recomendación de release.]
+### Interpretación y mejoras propuestas
 
-**Propuestas de mejora:** [Checklist reusable por breakpoint; automatizar smoke; mejorar mensajes de error; sincronizar Sheets↔Zephyr↔Jira; limpieza de datos `qa.*`; repetir Lighthouse; retrospectiva.]
+- **Interpretación:** [PENDIENTE: completar con los valores reales; qué funcionó, qué falló, riesgos y nivel de confianza.]
+- **Mejoras para el próximo sprint:**
+  - Checklist reusable por breakpoint (escritorio/tableta/celular).
+  - Automatizar el smoke de registro + carga de CV + contacto.
+  - Mensajes de error más específicos y accesibles.
+  - Sincronizar Google Sheets ↔ Zephyr ↔ Jira con IDs únicos.
+  - Limpieza de datos `qa.*` y usuarios únicos por corrida.
+  - Repetir Lighthouse tras cada corrección de rendimiento/accesibilidad.
 
 ---
 
 ## 8. Jira & Zephyr
 
-- **Figura:** Backlog inicial (`Jira_Backlog_Inicial.png`) — 4+ Stories.
-- **Figura:** Sprint activo (`Jira_Sprint_Activo_4Stories.png`) — Sprint de 1 semana.
-- **Figura:** Test Cycle Zephyr (`Zephyr_TestCycle_Evidencias.png`) — pasos, resultados y evidencias adjuntas.
-- **Figura:** Diagrama de Flujo Acumulado (`Jira_Diagrama_Flujo_Acumulado.png`).
-- **Figura:** Sprint Report (`Jira_Sprint_Report.png`) — luego de **Complete Sprint**.
+> Pegar las capturas obligatorias en orden. Cada figura con su pie.
 
-**Enlaces:** Jira [ ]; Zephyr [ ]; Sheets [ ]; Drive [ ]; GitHub [ ].
+**Figura 8.1 — Backlog inicial**  
+`<!-- INSERTAR CAPTURA: jira_backlog.png -->`  
+Pie: Backlog de Jira con las historias creadas, épicas, prioridades y estado inicial.
 
-### Checklist de capturas
-- [ ] Backlog inicial
-- [ ] Sprint activo (4 Stories, 1 semana)
-- [ ] Test Cycle Zephyr con pasos y evidencias
-- [ ] Vínculo TC ↔ User Story
-- [ ] Bugs vinculados (si existen)
-- [ ] Complete Sprint
-- [ ] Diagrama de Flujo Acumulado
-- [ ] Sprint Report
-- [ ] Captions veraces; sin datos sensibles
+**Figura 8.2 — Sprint activo (1 semana, 4 Stories)**  
+`<!-- INSERTAR CAPTURA: jira_sprint.png -->`  
+Pie: Tablero del Sprint de 1 semana con 4 Stories activas y su estado.
+
+**Figura 8.3 — Test Cycle en Zephyr**  
+`<!-- INSERTAR CAPTURA: zephyr_test_cycle.png -->`  
+Pie: Test Cycle con casos vinculados a User Stories, pasos y evidencia adjunta.
+
+**Figura 8.4 — Diagrama de Flujo Acumulado (CFD)**  
+`<!-- INSERTAR CAPTURA: jira_cfd.png -->`  
+Pie: Diagrama de Flujo Acumulado generado por Jira al cerrar el sprint.
+
+**Figura 8.5 — Sprint Report final**  
+`<!-- INSERTAR CAPTURA: jira_sprint_report.png -->`  
+Pie: Sprint Report tras completar el sprint: trabajo comprometido vs. completado.
+
+**Enlaces:** Jira `[ ]` · Zephyr `[ ]` · Google Sheets `[ ]` · GitHub https://github.com/Neuquino001/proyecto-final-qa-gustavo-genco
